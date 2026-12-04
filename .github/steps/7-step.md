@@ -105,7 +105,7 @@ flowchart LR
 - **O teste é intermitente**: confira as fronteiras interceptadas antes da navegação.
 - **A contagem inclui elementos extras**: escopo a asserção à região acessível da previsão diária.
 - **O teste passa com valores desalinhados**: use dados distintos e asserções por entrada.
-- **O Playwright não encontra navegador**: execute `pnpm exec playwright install chromium` e revalide o cenário.
+- **O Codespace não encontra o Chromium**: consulte o log de criação e identifique a etapa que falhou. Não reinstale o navegador manualmente; depois de corrigir a causa indicada, use **Codespaces: Rebuild Container** e rode novamente a baseline.
 - **O workflow não iniciou**: confirme que a branch atual não é `main` e faça o
    push em `feature/7-day-forecast`.
 

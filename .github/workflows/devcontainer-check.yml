@@ -1,0 +1,63 @@
+name: Devcontainer Check
+
+on:
+  push:
+    branches:
+      - main
+      - fix/devcontainer-bookworm
+    paths:
+      - ".devcontainer/**"
+      - ".github/steps/1-step.md"
+      - ".github/steps/7-step.md"
+      - ".github/workflows/devcontainer-check.yml"
+      - ".nvmrc"
+      - "README.md"
+      - "e2e/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "playwright.config.ts"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".devcontainer/**"
+      - ".github/steps/1-step.md"
+      - ".github/steps/7-step.md"
+      - ".github/workflows/devcontainer-check.yml"
+      - ".nvmrc"
+      - "README.md"
+      - "e2e/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "playwright.config.ts"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-devcontainer:
+    name: Verify the Codespaces environment
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Build and verify the devcontainer
+        uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3
+        with:
+          push: never
+          runCmd: |
+            set -euo pipefail
+            echo "Architecture: $(uname -m)"
+            grep '^PRETTY_NAME=' /etc/os-release
+            echo "Node: $(node --version)"
+            echo "pnpm: $(pnpm --version)"
+            echo "Playwright: $(pnpm exec playwright --version)"
+            pnpm lint
+            pnpm build
+            pnpm test
+            pnpm validate:workflows
+            CI=1 pnpm exec playwright test --project=chromium --retries=0 --reporter=line

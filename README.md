@@ -19,7 +19,7 @@ real, do pedido à entrega._
 - **Pré-requisitos**:
     - Conhecimento básico de Git e GitHub
     - Familiaridade com TypeScript/React (nível iniciante é suficiente)
-    - Node.js 20 e pnpm 10
+    - Conta no GitHub com acesso ao GitHub Codespaces
     - Conta no GitHub com acesso ao GitHub Copilot (recomendado)
 
 - **Duração**: Este exercício leva **de 60 a 90 minutos** para ser concluído.
@@ -126,6 +126,12 @@ Copie o exercício para sua conta, aguarde **cerca de 20 segundos** para a Mona
 preparar a primeira lição e depois **atualize a página**.
 
 [![](https://img.shields.io/badge/Copiar%20Exercício-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=dev-pods&template_name=start-with-spec-driven-development&owner=%40me&name=skills-start-with-spec-driven-development&description=Exercise:+Spec-Driven+Development&visibility=public)
+
+Abra o repositório copiado no GitHub, selecione **Code → Codespaces → Create
+codespace on main** e aguarde a configuração terminar antes de iniciar o Step 1.
+O Codespace instala a versão de Node e pnpm declarada pelo projeto, as
+dependências e o Chromium do Playwright. Não é necessário instalar essas
+ferramentas manualmente.
 
 <details>
 <summary>Problemas para começar?</summary><br/>

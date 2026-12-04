@@ -119,21 +119,27 @@ esperado sem decidir componentes, tipos ou parâmetros de API.
 
 ### ⌨️ Atividade: inspecione antes de propor
 
+Este exercício é executado em um GitHub Codespace. Crie ou abra o Codespace do
+repositório copiado e aguarde a configuração inicial terminar. Ela instala o
+runtime declarado pelo projeto, as dependências e o Chromium antes de liberar o
+ambiente. Não instale essas ferramentas manualmente.
+
 1. Crie a branch usada durante todo o exercício:
 
    ```bash
    git checkout -b feature/7-day-forecast
    ```
 
-2. Instale as dependências:
+2. Confirme que o ambiente está pronto:
 
    ```bash
-   pnpm install
-   pnpm exec playwright install --with-deps chromium
+   node --version
+   pnpm --version
+   pnpm exec playwright --version
    ```
 
-   O segundo comando instala o navegador usado pelo teste E2E. Ele é necessário
-   apenas na primeira execução ou quando o cache do Playwright for removido.
+   As versões devem corresponder às declaradas pelo repositório. O setup já
+   instalou as dependências e o Chromium usado pelos testes E2E.
 
 3. Suba o Weather App para conhecer visualmente o **antes**:
 
