@@ -55,6 +55,7 @@ jobs:
             grep '^PRETTY_NAME=' /etc/os-release
             echo "Node: $(node --version)"
             echo "pnpm: $(pnpm --version)"
+            echo "pnpm store: $(pnpm store path)"
             echo "Playwright: $(pnpm exec playwright --version)"
             pnpm lint
             pnpm build
